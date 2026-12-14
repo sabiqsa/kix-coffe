@@ -78,7 +78,7 @@ export default function ProductDetailView(props: { initial?: ProductDetail | nul
         {p.ribbons.length > 0 && (
           <div className="mb-3 flex flex-wrap gap-2">
             {p.ribbons.map((r) => (
-              <span key={r} className="rounded-control bg-accent px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">{r}</span>
+              <span key={r} className="rounded-control bg-brand px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white">{r}</span>
             ))}
           </div>
         )}

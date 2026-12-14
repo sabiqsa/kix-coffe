@@ -1,60 +1,116 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
 
-/* ─── THE design system ─────────────────────────────────────────────────────────────────
-   Theme the entire store by editing THIS @theme block (same token family as the official
-   Wix headless templates). Every shipped component styles itself from these via Tailwind
-   utilities (bg-primary, text-muted-foreground, text-destructive, rounded-lg, …) — change a token, everything
-   follows. A dark theme is just flipped values (dark background/foreground, adjusted
-   secondary/border). Don't restyle shipped component markup; restyle the tokens.
+/* ─── Kix design system: tokens ─────────────────────────────────────────────────────────
+   The single source of every color, font, radius and motion value (AGENTS.md). Values come
+   from the design system sheet (prompts/01-design-system.md); the ones marked "est." were
+   measured from the sheet image and are estimates.
 
-   Choosing values: argue polarity from the business — light is not "cheap" (wellness/food
-   usually read better light); never dark-by-default for "premium". Palette: one dominant +
-   accents from ADJACENT hues (~30° arc), 2-4 colors total. Every background/foreground pair
-   you set must hit WCAG 4.5:1 (3:1 for text ≥24px); body copy never below 16px/1.5. Derive
-   from THIS brand — a look repeated across projects is a failure, not a shortcut. The user's
-   explicit direction beats all of this except the contrast floor. */
+   The kit's shipped storefront components (src/components/storefront/) read the shadcn-style
+   names at the bottom of each group (foreground, primary, secondary, muted-foreground,
+   destructive, rounded-control, rounded-md, rounded-lg). They are aliases of the sheet's tokens,
+   so the kit takes this look without edits to its files. `primary` is the ink black because every
+   filled button in the sheet is black; the sheet's red "Primary" is `brand`. */
 @theme {
-  /* Kix: light concrete base, ink type, one loud volt accent. Square controls, sporty. */
-  --color-background: hsl(60 14% 96%);
-  --color-foreground: hsl(80 8% 9%);
-  --color-primary: hsl(80 8% 9%);
-  --color-primary-foreground: hsl(60 14% 96%);
-  --color-secondary: hsl(60 10% 90%);
-  --color-secondary-foreground: hsl(80 8% 9%);
-  --color-muted-foreground: hsl(70 5% 36%);
-  --color-border: hsl(60 6% 83%);
-  --color-destructive: hsl(4 74% 42%);
-  /* The volt accent: only as a fill under ink text (ink on volt is ~15:1). */
-  --color-accent: hsl(68 88% 58%);
-  --color-accent-foreground: hsl(80 8% 9%);
+  /* Brand colors (sheet) */
+  --color-brand: #e10600;
+  --color-ink: #111111;
+  --color-background: #f7f1e9;
+  --color-surface: #ede3db;
+  --color-text-secondary: #6b7280;
+  --color-success: #2f6b3a;
+  --color-warning: #f6a21a;
+  --color-info: #2563eb;
+  --color-sale: #ff6b6b;
+  --color-border: #e5e7eb;
 
-  --radius-lg: 4px;
-  --radius-md: 2px;
+  /* Panels, fields and outlined buttons sit on white-ish surfaces (est.) */
+  --color-panel: #fbf8f4;
+  --color-field: #ffffff;
+
+  /* Button states (sheet Buttons panel, est.) */
+  --color-ink-hover: #555a60;
+  --color-ink-pressed: #3a3a3a;
+  --color-ink-disabled: #d1d5db;
+
+  /* Badge tints (sheet Badges panel, est.) */
+  --color-sale-soft: #ffe5e5;
+  --color-info-soft: #e3ebfb;
+  --color-success-soft: #e4efe6;
+  --color-warning-soft: #fcebd2;
+  --color-warning-strong: #8a5a1e;
+  --color-neutral-soft: #ececee;
+
+  /* Pastel product tiles (sheet Product Card Variations, est.) */
+  --color-tile-cream: #f3e3d3;
+  --color-tile-mint: #d7ece8;
+  --color-tile-peach: #f8e1c8;
+  --color-tile-pink: #f9d6d3;
+
+  /* Kit aliases */
+  --color-foreground: var(--color-ink);
+  --color-primary: var(--color-ink);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-surface);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted-foreground: var(--color-text-secondary);
+  --color-destructive: var(--color-brand);
+
+  /* Typography (sheet: Helvetica Now; system Helvetica stack, no download) */
+  --font-sans: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: 'Helvetica Now Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --text-display: 3.5rem;
+  --text-display--line-height: 4rem;
+  --text-h1: 2.5rem;
+  --text-h1--line-height: 3rem;
+  --text-h2: 2rem;
+  --text-h2--line-height: 2.5rem;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 2rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+
+  /* Radii (est.): controls (buttons, fields, size boxes, badges), cards/panels, pills */
+  --radius-control: 4px;
+  --radius-card: 8px;
+  --radius-panel: 12px;
+  --radius-pill: 9999px;
   --radius-sm: 2px;
-  --radius-control: 0px;
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius-card);
 
-  --font-sans: 'Archivo', system-ui, sans-serif;
-  --font-display: 'Anton', 'Archivo', Impact, sans-serif;
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Sizes and motion durations that are not Tailwind theme namespaces (est. from the sheet,
+   scaled 1440/1536). Read by the primitive classes in components.css. */
+:root {
+  --size-control: 3rem;
+  --size-icon-button: 3.375rem;
+  --size-size-box-w: 3rem;
+  --size-size-box-h: 2rem;
+  --size-swatch: 2rem;
+  --size-thumbnail: 4.875rem;
+  --size-icon: 1.5rem;
+  --stroke-icon: 1.5;
+  --duration-fast: 150ms;
 }
 
 @layer base {
+  html {
+    background-color: var(--color-background);
+  }
   body {
     background-color: var(--color-background);
-    color: var(--color-foreground);
+    color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
     -webkit-font-smoothing: antialiased;
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-}
-
-@layer utilities {
-  .eyebrow {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-muted-foreground);
   }
 }

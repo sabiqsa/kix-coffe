@@ -38,7 +38,7 @@ export default function ProductCard({ p, sizes = "(min-width: 1024px) 25vw, (min
           {p.ribbons.length > 0 && (
             <div className="absolute left-0 top-3 flex flex-col items-start gap-1">
               {p.ribbons.map((r) => (
-                <span key={r} className="rounded-control bg-accent px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">{r}</span>
+                <span key={r} className="rounded-control bg-brand px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white">{r}</span>
               ))}
             </div>
           )}
