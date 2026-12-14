@@ -11,9 +11,11 @@ interface Props {
   accountHref?: string;
   /** "card": white rounded box (design system sheet). "plain": the site header, on the page background. */
   surface?: "card" | "plain";
+  /** Show the phone menu button. Off until the menu panel exists (no dead controls). */
+  showMenu?: boolean;
   class?: string;
 }
-const { links, bagHref = "#", accountHref = "#", surface = "card", class: className } = Astro.props;
+const { links, bagHref = "#", accountHref = "#", surface = "card", showMenu = false, class: className } = Astro.props;
 ---
 <header class:list={["flex items-center justify-between gap-6", surface === "card" ? "rounded-card bg-field px-6 py-4" : "bg-background", className]}>
   <Wordmark />
@@ -29,6 +31,6 @@ const { links, bagHref = "#", accountHref = "#", surface = "card", class: classN
         <a href={accountHref} aria-label="Account" class="text-ink"><Icon icon={User} /></a>
       </>
     )}
-    <button type="button" aria-label="Menu" class="text-ink md:hidden"><Icon icon={Menu} /></button>
+    {showMenu && <button type="button" aria-label="Menu" class="text-ink md:hidden"><Icon icon={Menu} /></button>}
   </div>
 </header>
