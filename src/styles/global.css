@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap');
 @import 'tailwindcss';
 
 /* ─── Kix design system: tokens ─────────────────────────────────────────────────────────
@@ -45,6 +46,11 @@
   --color-tile-mint: #d7ece8;
   --color-tile-peach: #f8e1c8;
   --color-tile-pink: #f9d6d3;
+  --color-tile-lavender: #dcdaf0;
+
+  /* Home banners (plan 02, est.) */
+  --color-hero: #efe3d8;
+  --color-promo: #e3d3ce;
 
   /* Kit aliases */
   --color-foreground: var(--color-ink);
@@ -55,9 +61,10 @@
   --color-muted-foreground: var(--color-text-secondary);
   --color-destructive: var(--color-brand);
 
-  /* Typography (sheet: Helvetica Now; system Helvetica stack, no download) */
+  /* Typography. Body: system Helvetica stack (Helvetica Now is paid). Display (headings, nav,
+     buttons, badges, product names): Barlow Condensed, the condensed face of the designs (plan 02). */
   --font-sans: 'Helvetica Now Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-display: 'Helvetica Now Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: 'Barlow Condensed', 'Helvetica Now Display', 'Helvetica Neue', Arial, sans-serif;
 
   --text-display: 3.5rem;
   --text-display--line-height: 4rem;
@@ -75,6 +82,11 @@
   --text-small--line-height: 1.25rem;
   --text-caption: 0.75rem;
   --text-caption--line-height: 1rem;
+  /* Home page (plan 02, est. from the design) */
+  --text-hero: 6rem;
+  --text-hero--line-height: 0.95;
+  --text-kicker: 1.375rem;
+  --text-kicker--line-height: 1.75rem;
   /* Type specimen on the design system page (est.) */
   --text-specimen: 6rem;
   --text-specimen--line-height: 1;
@@ -110,6 +122,11 @@
   html {
     background-color: var(--color-background);
   }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-ink);
@@ -136,9 +153,10 @@
     padding-inline: 3rem;
     border: 1px solid transparent;
     border-radius: var(--radius-control);
-    font-size: var(--text-body);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
     line-height: var(--text-body--line-height);
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
     cursor: pointer;
     transition: background-color var(--duration-fast) var(--ease-standard),
@@ -196,7 +214,7 @@
   .btn--sm {
     min-height: 2rem;
     padding-inline: 1rem;
-    font-size: var(--text-caption);
+    font-size: var(--text-small);
     line-height: var(--text-caption--line-height);
   }
 
@@ -324,9 +342,10 @@
 
   /* Navigation */
   .nav-link {
-    font-size: var(--text-caption);
-    line-height: var(--text-caption--line-height);
-    font-weight: 500;
+    font-family: var(--font-display);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-weight: 600;
     letter-spacing: 0.02em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -390,9 +409,10 @@
     min-height: 1.75rem;
     padding-inline: 0.75rem;
     border-radius: var(--radius-sm);
-    font-size: var(--text-small);
+    font-family: var(--font-display);
+    font-size: var(--text-body);
     line-height: var(--text-small--line-height);
-    font-weight: 500;
+    font-weight: 600;
     white-space: nowrap;
     text-transform: uppercase;
   }
@@ -406,7 +426,7 @@
   .badge--sm {
     min-height: 1.5rem;
     padding-inline: 0.5rem;
-    font-size: var(--text-caption);
+    font-size: var(--text-small);
     line-height: var(--text-caption--line-height);
   }
 
@@ -447,9 +467,10 @@
   }
   .product-card__name {
     margin-top: 1rem;
-    font-size: var(--text-small);
-    line-height: var(--text-small--line-height);
-    font-weight: 500;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    line-height: var(--text-body--line-height);
+    font-weight: 600;
     text-transform: uppercase;
     overflow-wrap: anywhere;
   }
@@ -586,9 +607,9 @@
   }
   .panel__title {
     font-family: var(--font-display);
-    font-size: 1.125rem;
-    line-height: 1.75rem;
-    font-weight: 700;
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    font-weight: 600;
   }
   .panel__subtitle {
     margin-top: 0.25rem;
@@ -600,9 +621,9 @@
   /* Wordmark placeholder until a real Kix asset exists */
   .wordmark {
     font-family: var(--font-display);
-    font-size: 1.75rem;
+    font-size: 2.25rem;
     line-height: 1;
-    font-weight: 800;
+    font-weight: 700;
     font-style: italic;
     letter-spacing: -0.04em;
     text-transform: uppercase;
