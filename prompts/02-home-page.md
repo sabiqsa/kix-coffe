@@ -1,6 +1,6 @@
 # 02 · Home page
 
-Status: approved
+Status: done
 
 **Request:** "Build the full home page from the attached design, from the header down to the footer, using only our design system components. Use placeholder data shaped like the store data in the wix headless kit skill, so we can switch to real Wix data later. Make it match the design on desktop and phone, then release it." (image: `wix-home.png`, 774×2032, in `~/Downloads/kix-assets/prompt-assets/`; a sneaker page used as the layout reference for the coffee store.)
 
@@ -83,7 +83,7 @@ No new secrets, events or Wix calls. One new font (approved in the question roun
 - [x] 5. Home page sections and `site.css` layout (check: `npm run check`, `npm run build`).
 - [x] 6. Compare with the design at 1440 and 390 (device emulation, scrolled so lazy parts load): list differences, fix, repeat (check: screenshots beside the design; no horizontal overflow).
 - [x] 7. Carousel by keyboard and pointer: arrows, dots, Tab order, reduced motion (check: slide index changes; screenshot).
-- [ ] 8. `npm run build` then `npm run preview` (check: the preview URL answers 200 for `/`).
+- [x] 8. `npm run build` then `npm run preview` (check: the preview URL answers 200 for `/`).
 
 Each step is committed when its check passes.
 
@@ -121,4 +121,19 @@ Each step is committed when its check passes.
 
 ## Result
 
-Filled at close-out.
+Built as planned: `/` shows header, hero carousel, Shop by Category, New Arrivals, promo carousel, Popular Right Now and footer from `src/components/ui/`, reading `src/data/mock.ts`. Preview: `wix preview` on 2026-12-14 (backends stop after 3 days); `/`, `/shop`, `/design-system` answered 200.
+
+**Differed from the plan**
+- Content width: `.page-container` is 85rem with 2.5rem padding, so content is the planned 1280 (at 80rem the padding ate 80px).
+- Header is 120px tall (7.5rem, the design's 68px ×1.86), not 96; links start 204px after the wordmark from 1280px up, as in the design.
+- Footer columns are fixed widths (21rem then 12rem) so the lone Shop column sits where the design's first column does.
+- The phone menu button is hidden (`Header showMenu`, on only on `/design-system`) until a menu panel exists: no dead controls.
+- Popular Right Now is a plain 2-column grid on phone, not part of the sideways scroll rows.
+- `vite.optimizeDeps.include` lists the islands' browser deps (`lucide-react`, `@wix/ecom`, `@wix/redirects`, `@wix/sdk-context`).
+- Carousel arrows use a functional state update so quick double clicks both count.
+
+**Estimated from the image:** every layout size (banner heights, column widths, gaps, header height, nav offset, footer column width) is measured from the 774px design ×1.86. Category, product and banner images are marked placeholders.
+
+**Lessons**
+- Scroll-snap rows that bleed to the screen edge need `scroll-padding-inline` equal to their padding, or snapping pulls the first card to the screen edge.
+- The dev server discovers browser deps mid-request and then serves 404s for the old hashes, so islands silently don't mount (the cart button vanished). Pre-bundle them in `optimizeDeps.include`; SSR deps still 500 once on first hit after a cache clear, then recover.
