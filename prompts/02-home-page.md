@@ -76,7 +76,7 @@ No new secrets, events or Wix calls. One new font (approved in the question roun
 
 ## Steps
 
-- [ ] 1. Tokens + Barlow Condensed, display font on the primitives; `/design-system` still matches its sheet (check: `npm run check`, `npm run build`; screenshot `/design-system` at 1440).
+- [x] 1. Tokens + Barlow Condensed, display font on the primitives; `/design-system` still matches its sheet (check: `npm run check`, `npm run build`; screenshot `/design-system` at 1440).
 - [ ] 2. Mock data in the new shapes; `/design-system` updated to them (check: `npm run check`).
 - [ ] 3. New primitives: `IconButton round`, `CarouselDots`, `CategoryTile`, `SectionHeader`, `ProductCard layout="row"`, `Carousel`, `Footer`, each added to `/design-system` (check: `npm run check`; screenshot the new panel).
 - [ ] 4. `SiteLayout.astro` header and footer from the primitives (check: `/`, `/shop` and a product page answer 200 and show the new chrome).
