@@ -1,0 +1,32 @@
+---
+// Primary (black filled) and secondary (outlined) buttons from the sheet. Optional leading icon,
+// optional trailing chevron pinned to the right edge. Renders <a> when href is given.
+import type { AstroComponent } from "@lucide/astro";
+import { ChevronRight } from "@lucide/astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  variant?: "primary" | "secondary";
+  size?: "md" | "sm";
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  icon?: AstroComponent;
+  chevron?: boolean;
+  disabled?: boolean;
+  /** Forces a visual state (design system page only). */
+  state?: "hover" | "pressed";
+  class?: string;
+  [key: string]: unknown;
+}
+const { variant = "primary", size = "md", href, type = "button", icon, chevron = false, disabled = false, state, class: className, ...rest } = Astro.props;
+const cls = ["btn", `btn--${variant}`, size === "sm" && "btn--sm", className].filter(Boolean).join(" ");
+---
+{href ? (
+  <a href={disabled ? undefined : href} class={cls} data-state={state} aria-disabled={disabled ? "true" : undefined} {...rest}>
+    {icon && <Icon icon={icon} />}<slot />{chevron && <Icon icon={ChevronRight} size={20} class="btn__chevron" />}
+  </a>
+) : (
+  <button type={type} class={cls} data-state={state} disabled={disabled} {...rest}>
+    {icon && <Icon icon={icon} />}<slot />{chevron && <Icon icon={ChevronRight} size={20} class="btn__chevron" />}
+  </button>
+)}

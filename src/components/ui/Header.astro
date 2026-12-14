@@ -1,0 +1,26 @@
+---
+// Site header: wordmark, uppercase category links, bag and account icons.
+import { ShoppingBag, User } from "@lucide/astro";
+import Wordmark from "./Wordmark.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  links: { label: string; href: string; active?: boolean }[];
+  bagHref?: string;
+  accountHref?: string;
+  class?: string;
+}
+const { links, bagHref = "#", accountHref = "#", class: className } = Astro.props;
+---
+<header class:list={["flex items-center justify-between gap-6 rounded-card bg-field px-6 py-4", className]}>
+  <Wordmark />
+  <nav aria-label="Main" class="flex flex-wrap items-center gap-x-6 gap-y-2">
+    {links.map((l) => (
+      <a href={l.href} class="nav-link" aria-current={l.active ? "page" : undefined}>{l.label}</a>
+    ))}
+  </nav>
+  <div class="flex items-center gap-4">
+    <a href={bagHref} aria-label="Bag" class="text-ink"><Icon icon={ShoppingBag} /></a>
+    <a href={accountHref} aria-label="Account" class="text-ink"><Icon icon={User} /></a>
+  </div>
+</header>

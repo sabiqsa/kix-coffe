@@ -1,0 +1,11 @@
+---
+// Color swatch (circle). `color` is shoe/bag color data, not UI styling, so it is passed inline.
+interface Props {
+  color: string;
+  name: string;
+  selected?: boolean;
+  class?: string;
+}
+const { color, name, selected = false, class: className } = Astro.props;
+---
+<button type="button" class:list={["swatch", className]} style={{ backgroundColor: color }} aria-label={name} aria-pressed={selected ? "true" : "false"}></button>

@@ -1,0 +1,9 @@
+---
+// Kix wordmark: a marked text placeholder until a real asset exists (AGENTS.md).
+interface Props {
+  href?: string;
+  class?: string;
+}
+const { href = "/", class: className } = Astro.props;
+---
+<a href={href} class:list={["wordmark", className]} aria-label="Kix home" data-placeholder="wordmark">Kix</a>

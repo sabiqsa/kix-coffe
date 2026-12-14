@@ -1,0 +1,17 @@
+---
+// Static stepper markup (− value +). The interactive version is the React twin.
+import { Minus, Plus } from "@lucide/astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  value?: number;
+  label?: string;
+  class?: string;
+}
+const { value = 1, label = "Quantity", class: className } = Astro.props;
+---
+<div class:list={["stepper", className]} role="group" aria-label={label}>
+  <button type="button" class="stepper__btn" aria-label="Decrease quantity" disabled={value <= 1}><Icon icon={Minus} size={20} /></button>
+  <span class="stepper__value" aria-live="polite">{value}</span>
+  <button type="button" class="stepper__btn" aria-label="Increase quantity"><Icon icon={Plus} size={20} /></button>
+</div>

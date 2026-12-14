@@ -1,0 +1,23 @@
+---
+// Square icon-only button (outlined, or filled black). `label` is required: it is the accessible name.
+import type { AstroComponent } from "@lucide/astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  icon: AstroComponent;
+  label: string;
+  variant?: "outline" | "filled";
+  size?: "md" | "sm";
+  href?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+const { icon, label, variant = "outline", size = "md", href, class: className, ...rest } = Astro.props;
+const cls = ["icon-btn", variant === "filled" && "icon-btn--filled", size === "sm" && "icon-btn--sm", className].filter(Boolean).join(" ");
+const iconSize = size === "sm" ? 16 : 24;
+---
+{href ? (
+  <a href={href} class={cls} aria-label={label} {...rest}><Icon icon={icon} size={iconSize} /></a>
+) : (
+  <button type="button" class={cls} aria-label={label} {...rest}><Icon icon={icon} size={iconSize} /></button>
+)}

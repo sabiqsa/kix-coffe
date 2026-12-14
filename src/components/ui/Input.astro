@@ -1,0 +1,47 @@
+---
+// Text field: optional leading icon (search), and a show/hide toggle for type="password".
+// `label` is the accessible name; it is visually hidden because the sheet shows placeholders only.
+import type { AstroComponent } from "@lucide/astro";
+import { Eye } from "@lucide/astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  label: string;
+  name?: string;
+  type?: "text" | "email" | "password" | "search";
+  placeholder?: string;
+  icon?: AstroComponent;
+  id?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+const { label, name, type = "text", placeholder, icon, id = `field-${Math.random().toString(36).slice(2, 8)}`, class: className, ...rest } = Astro.props;
+const isPassword = type === "password";
+const cls = ["field", icon && "field--leading", isPassword && "field--trailing", className].filter(Boolean).join(" ");
+---
+<div class={cls} data-field>
+  <label for={id} class="sr-only">{label}</label>
+  {icon && <Icon icon={icon} class="field__icon" />}
+  <input id={id} name={name} type={type} placeholder={placeholder} class="field__input" {...rest} />
+  {isPassword && (
+    <button type="button" class="field__action" aria-label="Show password" aria-pressed="false" data-toggle-password>
+      <Icon icon={Eye} />
+    </button>
+  )}
+</div>
+{isPassword && (
+  <script>
+    document.querySelectorAll<HTMLButtonElement>("[data-toggle-password]").forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", () => {
+        const input = btn.parentElement?.querySelector("input");
+        if (!input) return;
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.setAttribute("aria-pressed", String(show));
+        btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      });
+    });
+  </script>
+)}

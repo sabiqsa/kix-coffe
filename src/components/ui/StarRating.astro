@@ -1,0 +1,25 @@
+---
+// Rating out of 5 in half steps. Render it only with a real rating: AGENTS.md forbids invented ones.
+import { Star, StarHalf } from "@lucide/astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  value: number;
+  size?: number;
+  class?: string;
+}
+const { value, size = 16, class: className } = Astro.props;
+const rounded = Math.round(Math.max(0, Math.min(5, value)) * 2) / 2;
+const stars = Array.from({ length: 5 }, (_, i) => (rounded >= i + 1 ? "full" : rounded >= i + 0.5 ? "half" : "empty"));
+---
+<span class:list={["stars", className]} role="img" aria-label={`Rated ${rounded} out of 5`}>
+  {stars.map((s) =>
+    s === "full" ? <Icon icon={Star} size={size} class="fill-current" /> :
+    s === "half" ? (
+      <span class="relative inline-flex">
+        <Icon icon={Star} size={size} class="stars__empty fill-current" />
+        <Icon icon={StarHalf} size={size} class="absolute inset-0 fill-current" />
+      </span>
+    ) : <Icon icon={Star} size={size} class="stars__empty fill-current" />
+  )}
+</span>

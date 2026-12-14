@@ -1,0 +1,23 @@
+---
+// Native <select> styled as the sheet's dropdown, chevron on the right.
+import { ChevronDown } from "@lucide/astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  label: string;
+  options: { value: string; label: string }[];
+  placeholder?: string;
+  name?: string;
+  id?: string;
+  class?: string;
+}
+const { label, options, placeholder, name, id = `select-${Math.random().toString(36).slice(2, 8)}`, class: className } = Astro.props;
+---
+<div class:list={["field field--select", className]}>
+  <label for={id} class="sr-only">{label}</label>
+  <select id={id} name={name} class="field__input">
+    {placeholder && <option value="" selected>{placeholder}</option>}
+    {options.map((o) => <option value={o.value}>{o.label}</option>)}
+  </select>
+  <Icon icon={ChevronDown} size={20} class="field__chevron" />
+</div>

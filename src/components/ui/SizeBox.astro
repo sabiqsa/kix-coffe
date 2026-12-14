@@ -1,0 +1,10 @@
+---
+// Size / variant option box.
+interface Props {
+  selected?: boolean;
+  disabled?: boolean;
+  class?: string;
+}
+const { selected = false, disabled = false, class: className } = Astro.props;
+---
+<button type="button" class:list={["size-box", className]} aria-pressed={selected ? "true" : "false"} disabled={disabled}><slot /></button>

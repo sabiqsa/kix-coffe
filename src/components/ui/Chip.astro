@@ -1,0 +1,14 @@
+---
+// Pill filter chip. With href it is a link (active = aria-current); without, a toggle button.
+interface Props {
+  href?: string;
+  active?: boolean;
+  class?: string;
+}
+const { href, active = false, class: className } = Astro.props;
+---
+{href ? (
+  <a href={href} class:list={["chip", className]} aria-current={active ? "page" : undefined}><slot /></a>
+) : (
+  <button type="button" class:list={["chip", className]} aria-pressed={active ? "true" : "false"}><slot /></button>
+)}

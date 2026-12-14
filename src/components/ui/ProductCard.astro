@@ -1,0 +1,51 @@
+---
+// Product card from the sheet: pastel tile, image, badge top-left, bag button bottom-right,
+// uppercase name, price (sale price in brand red with the struck "was"), optional stars.
+// Reads a storefront ProductSummary (src/wix/storefront/types.ts). Stars render only when a
+// real `rating` is passed: never invented (AGENTS.md).
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import { ShoppingBag } from "@lucide/astro";
+import type { ProductSummary } from "../../wix/storefront/types";
+import { imgAttrs } from "../../wix/media";
+import Badge from "./Badge.astro";
+import IconButton from "./IconButton.astro";
+import StarRating from "./StarRating.astro";
+
+interface Props {
+  product: ProductSummary;
+  tile?: "cream" | "mint" | "peach" | "pink";
+  /** A local image (design system samples) instead of the product's Wix image. */
+  image?: ImageMetadata;
+  rating?: number;
+  class?: string;
+}
+const { product: p, tile = "cream", image, rating, class: className } = Astro.props;
+const href = `/products/${p.slug}`;
+const onSale = !p.fromPrice && p.price === p.maxPrice && !!p.compareAtPrice;
+const ribbon = p.ribbons[0];
+const badgeVariant = ribbon && /%|off|sale/i.test(ribbon) ? "sale-solid" : "brand";
+---
+<div class:list={["product-card", className]}>
+  <div class:list={["product-card__media", `tile--${tile}`]}>
+    <a href={href} tabindex="-1" aria-hidden="true" class="block h-full">
+      {image ? (
+        <Image src={image} alt="" width={480} height={384} />
+      ) : p.imageUrl ? (
+        <img {...imgAttrs(p.imageUrl, "(min-width: 1024px) 25vw, 50vw")} alt="" />
+      ) : (
+        <span class="placeholder" data-placeholder>Product photo</span>
+      )}
+    </a>
+    {ribbon && <Badge variant={badgeVariant} size="sm" class="product-card__badge">{ribbon}</Badge>}
+    <IconButton icon={ShoppingBag} label={`View ${p.name}`} href={href} variant="filled" size="sm" class="product-card__bag" />
+  </div>
+  <a href={href} class="product-card__link">
+    <span class="product-card__name">{p.name}</span>
+    <span class:list={["product-card__price", onSale && "product-card__price--sale"]}>
+      {p.fromPrice ? `From ${p.price}` : p.price !== p.maxPrice ? `${p.price} – ${p.maxPrice}` : p.price}
+      {onSale && <span class="product-card__was"><span class="sr-only">Was </span>{p.compareAtPrice}</span>}
+    </span>
+  </a>
+  {typeof rating === "number" && <StarRating value={rating} class="mt-2" />}
+</div>

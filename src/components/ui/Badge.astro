@@ -1,0 +1,10 @@
+---
+// Status/sale label. Variants map to the sheet's Badges panel; `sale-solid` is the coral label on a card image.
+interface Props {
+  variant?: "brand" | "sale" | "sale-solid" | "info" | "neutral" | "success" | "warning";
+  size?: "md" | "sm";
+  class?: string;
+}
+const { variant = "brand", size = "md", class: className } = Astro.props;
+---
+<span class:list={["badge", `badge--${variant}`, size === "sm" && "badge--sm", className]}><slot /></span>
