@@ -59,8 +59,8 @@ No new events, secrets, or Wix calls.
 
 ## Steps
 
-- [ ] 0. Commit the current working tree as the baseline (check: `git status` clean).
-- [ ] 1. Add `lucide-react`, `@lucide/astro`, `@astrojs/check`, and the `check` script (check: `npm ls lucide-react @lucide/astro @astrojs/check` resolves; `npm run check` runs).
+- [x] 0. Commit the current working tree as the baseline (check: `git status` clean).
+- [x] 1. Add `lucide-react`, `@lucide/astro`, `@astrojs/check`, and the `check` script (check: `npm ls lucide-react @lucide/astro @astrojs/check` resolves; `npm run check` runs).
 - [ ] 2. Replace the `@theme` block with the tokens above plus the kit aliases; swap the old tokens in existing pages (check: `npm run build` passes; `grep -rn "accent\|font-display\|eyebrow" src` empty).
 - [ ] 3. Primitive styles in `@layer components` + Astro primitives (check: `npm run check` 0 errors).
 - [ ] 4. React twins (check: `npm run check` 0 errors; a twin and its Astro primitive render identical class strings, compared in the page's HTML).

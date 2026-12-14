@@ -39,6 +39,6 @@ try {
 }
 ---
 <SiteLayout title={product.name}>
-  <SEO.Tags seoTagsServiceConfig={seoTagsServiceConfig} slot="seo-tags" />
+  {seoTagsServiceConfig && <SEO.Tags seoTagsServiceConfig={seoTagsServiceConfig} slot="seo-tags" />}
   <ProductDetailView client:load initial={product} />
 </SiteLayout>
