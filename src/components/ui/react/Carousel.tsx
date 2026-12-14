@@ -19,7 +19,9 @@ type Props = {
 export default function Carousel({ slides, variant = "hero", label, className }: Props) {
   const [index, setIndex] = useState(0);
   const count = slides.length;
-  const go = (i: number) => setIndex(((i % count) + count) % count);
+  const wrap = (i: number) => ((i % count) + count) % count;
+  // Steps read the latest index, so quick double clicks each count.
+  const step = (by: number) => setIndex((i) => wrap(i + by));
   if (count === 0) return null;
   const slide = slides[index];
   const isHero = variant === "hero";
@@ -54,11 +56,11 @@ export default function Carousel({ slides, variant = "hero", label, className }:
 
       {count > 1 && (
         <div className="carousel__controls">
-          <CarouselDots count={count} active={index} onSelect={go} variant={isHero ? "dark" : "light"} label={`${label} slides`} />
+          <CarouselDots count={count} active={index} onSelect={(i) => setIndex(wrap(i))} variant={isHero ? "dark" : "light"} label={`${label} slides`} />
           {isHero && (
             <div className="flex gap-3">
-              <IconButton icon={ArrowLeft} label="Previous slide" variant="round" onClick={() => go(index - 1)} />
-              <IconButton icon={ArrowRight} label="Next slide" variant="round" onClick={() => go(index + 1)} />
+              <IconButton icon={ArrowLeft} label="Previous slide" variant="round" onClick={() => step(-1)} />
+              <IconButton icon={ArrowRight} label="Next slide" variant="round" onClick={() => step(1)} />
             </div>
           )}
         </div>
