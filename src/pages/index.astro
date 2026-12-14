@@ -43,7 +43,7 @@ const categories = sampleCategories.filter((c) => c.parentId === null).sort((a, 
   <div class="page-container">
     <section class="home-section" aria-labelledby="home-popular">
       <SectionHeader id="home-popular" title="Popular Right Now" href="/shop" />
-      <div class="home-section__body home-scroll-row home-popular">
+      <div class="home-section__body home-popular">
         {samplePopular.map((p, i) => <ProductCard product={p} tile={tileAt(i)} />)}
       </div>
     </section>

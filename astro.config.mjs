@@ -17,7 +17,12 @@ export default defineConfig({
     "/category/[slug]": { "maxAge": 3600 },
     "/products/[slug]": { "maxAge": 3600 },
   },
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // Browser deps the islands import: pre-bundled up front so the dev server doesn't
+    // discover them mid-request and serve stale 404s (the islands then fail to load).
+    optimizeDeps: { include: ["lucide-react", "@wix/ecom", "@wix/redirects", "@wix/sdk-context"] },
+  },
   integrations: [wix(), wixPages(), react()],
   security: { checkOrigin: false },
   adapter: wixHostingAdapter(),

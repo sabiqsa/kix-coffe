@@ -81,8 +81,8 @@ No new secrets, events or Wix calls. One new font (approved in the question roun
 - [x] 3. New primitives: `IconButton round`, `CarouselDots`, `CategoryTile`, `SectionHeader`, `ProductCard layout="row"`, `Carousel`, `Footer`, each added to `/design-system` (check: `npm run check`; screenshot the new panel).
 - [x] 4. `SiteLayout.astro` header and footer from the primitives (check: `/`, `/shop` and a product page answer 200 and show the new chrome).
 - [x] 5. Home page sections and `site.css` layout (check: `npm run check`, `npm run build`).
-- [ ] 6. Compare with the design at 1440 and 390 (device emulation, scrolled so lazy parts load): list differences, fix, repeat (check: screenshots beside the design; no horizontal overflow).
-- [ ] 7. Carousel by keyboard and pointer: arrows, dots, Tab order, reduced motion (check: slide index changes; screenshot).
+- [x] 6. Compare with the design at 1440 and 390 (device emulation, scrolled so lazy parts load): list differences, fix, repeat (check: screenshots beside the design; no horizontal overflow).
+- [x] 7. Carousel by keyboard and pointer: arrows, dots, Tab order, reduced motion (check: slide index changes; screenshot).
 - [ ] 8. `npm run build` then `npm run preview` (check: the preview URL answers 200 for `/`).
 
 Each step is committed when its check passes.

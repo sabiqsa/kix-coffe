@@ -58,7 +58,7 @@
    (774px wide, ×1.86) and are estimates; phone layouts stack. ─────────────────────────── */
 .page-container {
   width: 100%;
-  max-width: 80rem;
+  max-width: 85rem; /* 80rem of content plus the 2.5rem side padding */
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
@@ -72,9 +72,13 @@
 }
 @media (min-width: 768px) {
   .site-header {
-    min-height: 6rem;
+    min-height: 7.5rem;
     padding-inline: 4rem;
   }
+}
+@media (min-width: 1280px) {
+  /* The design starts the links a quarter of the way in, not right after the wordmark. */
+  .site-header > nav { padding-left: 12.75rem; }
 }
 
 /* Banner carousels */
@@ -180,6 +184,7 @@
   scrollbar-width: none;
   margin-inline: -1.25rem;
   padding-inline: 1.25rem;
+  scroll-padding-inline: 1.25rem; /* snap cards to the page edge, not the screen edge */
 }
 .home-scroll-row > * {
   scroll-snap-align: start;
@@ -218,13 +223,13 @@
 .site-footer {
   display: grid;
   gap: 2rem;
-  max-width: 80rem;
+  max-width: 85rem; /* 80rem of content plus the 2.5rem side padding */
   margin-inline: auto;
   padding: 2.5rem 1.25rem;
 }
 @media (min-width: 768px) {
   .site-footer {
-    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 21rem) repeat(3, minmax(0, 12rem));
     padding: 4rem 2.5rem;
   }
 }
