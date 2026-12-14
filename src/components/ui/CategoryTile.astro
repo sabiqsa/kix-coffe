@@ -1,0 +1,20 @@
+---
+// Category tile: pastel square with the category image (or a marked placeholder), label under.
+// Reads a storefront Category DTO; links to /category/<slug>.
+import type { Category } from "../../wix/storefront/types";
+import { imgAttrs } from "../../wix/media";
+
+interface Props {
+  category: Category;
+  tile?: "cream" | "mint" | "peach" | "pink" | "lavender";
+  sizes?: string;
+  class?: string;
+}
+const { category: c, tile = "cream", sizes = "(min-width: 768px) 20vw, 40vw", class: className } = Astro.props;
+---
+<a href={`/category/${c.slug}`} class:list={["category-tile", className]}>
+  <span class:list={["category-tile__media", `tile--${tile}`]}>
+    {c.imageUrl ? <img {...imgAttrs(c.imageUrl, sizes)} alt="" /> : <span class="placeholder" data-placeholder>Category photo</span>}
+  </span>
+  <span class="category-tile__label">{c.name}</span>
+</a>

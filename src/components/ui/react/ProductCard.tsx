@@ -6,15 +6,15 @@ import Badge from "./Badge";
 import StarRating from "./StarRating";
 import { cx } from "./cx";
 
-type Props = { product: ProductSummary; tile?: "cream" | "mint" | "peach" | "pink"; imageSrc?: string; rating?: number; className?: string };
+type Props = { product: ProductSummary; tile?: "cream" | "mint" | "peach" | "pink" | "lavender"; imageSrc?: string; rating?: number; layout?: "stack" | "row"; className?: string };
 
-export default function ProductCard({ product: p, tile = "cream", imageSrc, rating, className }: Props) {
+export default function ProductCard({ product: p, tile = "cream", imageSrc, rating, layout = "stack", className }: Props) {
   const href = `/products/${p.slug}`;
   const onSale = !p.fromPrice && p.price === p.maxPrice && !!p.compareAtPrice;
   const ribbon = p.ribbons[0];
   const badgeVariant = ribbon && /%|off|sale/i.test(ribbon) ? "sale-solid" : "brand";
   return (
-    <div className={cx("product-card", className)}>
+    <div className={cx("product-card", layout === "row" && "product-card--row", className)}>
       <div className={cx("product-card__media", `tile--${tile}`)}>
         <a href={href} tabIndex={-1} aria-hidden="true" className="block h-full">
           {imageSrc ? (

@@ -1,0 +1,15 @@
+---
+// Section title (condensed H2) with an optional "View All" link on the right.
+interface Props {
+  title: string;
+  id?: string;
+  href?: string;
+  linkLabel?: string;
+  class?: string;
+}
+const { title, id, href, linkLabel = "View All", class: className } = Astro.props;
+---
+<div class:list={["section-header", className]}>
+  <h2 id={id} class="section-header__title">{title}</h2>
+  {href && <a href={href} class="section-header__link">{linkLabel}<span class="sr-only"> {title}</span></a>}
+</div>

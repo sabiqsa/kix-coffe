@@ -6,14 +6,14 @@ import Icon from "./Icon.astro";
 interface Props {
   icon: AstroComponent;
   label: string;
-  variant?: "outline" | "filled";
+  variant?: "outline" | "filled" | "round";
   size?: "md" | "sm";
   href?: string;
   class?: string;
   [key: string]: unknown;
 }
 const { icon, label, variant = "outline", size = "md", href, class: className, ...rest } = Astro.props;
-const cls = ["icon-btn", variant === "filled" && "icon-btn--filled", size === "sm" && "icon-btn--sm", className].filter(Boolean).join(" ");
+const cls = ["icon-btn", variant === "filled" && "icon-btn--filled", variant === "round" && "icon-btn--round", size === "sm" && "icon-btn--sm", className].filter(Boolean).join(" ");
 const iconSize = size === "sm" ? 16 : 24;
 ---
 {href ? (

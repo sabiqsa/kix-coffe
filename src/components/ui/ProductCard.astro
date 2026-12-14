@@ -14,19 +14,21 @@ import StarRating from "./StarRating.astro";
 
 interface Props {
   product: ProductSummary;
-  tile?: "cream" | "mint" | "peach" | "pink";
+  tile?: "cream" | "mint" | "peach" | "pink" | "lavender";
   /** A local image (design system samples) instead of the product's Wix image. */
   image?: ImageMetadata;
   rating?: number;
+  /** "stack" (default): name over price. "row": name and price on one line. */
+  layout?: "stack" | "row";
   class?: string;
 }
-const { product: p, tile = "cream", image, rating, class: className } = Astro.props;
+const { product: p, tile = "cream", image, rating, layout = "stack", class: className } = Astro.props;
 const href = `/products/${p.slug}`;
 const onSale = !p.fromPrice && p.price === p.maxPrice && !!p.compareAtPrice;
 const ribbon = p.ribbons[0];
 const badgeVariant = ribbon && /%|off|sale/i.test(ribbon) ? "sale-solid" : "brand";
 ---
-<div class:list={["product-card", className]}>
+<div class:list={["product-card", layout === "row" && "product-card--row", className]}>
   <div class:list={["product-card__media", `tile--${tile}`]}>
     <a href={href} tabindex="-1" aria-hidden="true" class="block h-full">
       {image ? (

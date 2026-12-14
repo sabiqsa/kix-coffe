@@ -1,0 +1,16 @@
+---
+// Carousel position dots (static markup; the interactive version is react/CarouselDots).
+interface Props {
+  count: number;
+  active?: number;
+  variant?: "dark" | "light";
+  label?: string;
+  class?: string;
+}
+const { count, active = 0, variant = "dark", label = "Slides", class: className } = Astro.props;
+---
+<div class:list={["dots", variant === "light" && "dots--light", className]} role="group" aria-label={label}>
+  {Array.from({ length: count }, (_, i) => (
+    <button type="button" class="dots__dot" aria-label={`Go to slide ${i + 1}`} aria-current={i === active ? "true" : undefined}></button>
+  ))}
+</div>

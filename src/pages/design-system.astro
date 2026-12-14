@@ -21,7 +21,11 @@ import Swatch from "../components/ui/Swatch.astro";
 import SizeBox from "../components/ui/SizeBox.astro";
 import Badge from "../components/ui/Badge.astro";
 import Icon from "../components/ui/Icon.astro";
-import { sampleProducts, sampleNavLinks, sampleCategories, sampleSizes, sampleGrinds, sampleBagColors, sampleViews } from "../data/mock";
+import CarouselDots from "../components/ui/CarouselDots.astro";
+import CategoryTile from "../components/ui/CategoryTile.astro";
+import SectionHeader from "../components/ui/SectionHeader.astro";
+import { ArrowLeft, ArrowRight } from "@lucide/astro";
+import { sampleProducts, sampleNewArrivals, sampleNavLinks, sampleCategories, sampleSizes, sampleGrinds, sampleBagColors, sampleViews } from "../data/mock";
 
 const colors = [
   { name: "Primary", hex: "#E10600", cls: "bg-brand" },
@@ -203,6 +207,26 @@ const sampleRatings = [4.5, 4.5, 3.5, 4.5];
           <p class="panel__subtitle">Minimal line icons (24px)</p>
           <div class="ds-icons mt-6">
             {icons.map((ic) => <Icon icon={ic} />)}
+          </div>
+        </section>
+      </div>
+      <div class="ds-row ds-row--4">
+        <section class="panel" aria-labelledby="p-home">
+          <h2 id="p-home" class="panel__title">Home Components</h2>
+          <p class="panel__subtitle">Section header, category tiles, carousel controls and the row product card (plan 02).</p>
+          <SectionHeader title="Shop by Category" href="/shop" class="mt-6" />
+          <div class="ds-home mt-6">
+            <CategoryTile category={sampleCategories[0]} tile="cream" />
+            <CategoryTile category={sampleCategories[1]} tile="lavender" />
+            <div class="flex flex-col gap-6">
+              <div class="flex items-center gap-3 rounded-card bg-hero p-4">
+                <CarouselDots count={4} />
+                <IconButton icon={ArrowLeft} label="Previous slide" variant="round" />
+                <IconButton icon={ArrowRight} label="Next slide" variant="round" />
+              </div>
+              <div class="flex rounded-card bg-promo p-4"><CarouselDots count={4} variant="light" /></div>
+            </div>
+            <ProductCard product={sampleNewArrivals[0]} layout="row" tile="cream" />
           </div>
         </section>
       </div>

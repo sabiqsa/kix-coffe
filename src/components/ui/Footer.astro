@@ -1,0 +1,25 @@
+---
+// Site footer: wordmark and copyright, then link columns. Only real destinations go in `columns`.
+import Wordmark from "./Wordmark.astro";
+
+interface Props {
+  columns: { title: string; links: { label: string; href: string }[] }[];
+  copyright: string;
+  class?: string;
+}
+const { columns, copyright, class: className } = Astro.props;
+---
+<footer class:list={["border-t border-border", className]}>
+  <div class="site-footer">
+    <div class="flex flex-col gap-4">
+      <Wordmark />
+      <p class="text-caption text-text-secondary">{copyright}</p>
+    </div>
+    {columns.map((col) => (
+      <nav aria-label={col.title} class="flex flex-col gap-2">
+        <p class="footer-heading">{col.title}</p>
+        {col.links.map((l) => <a href={l.href} class="footer-link">{l.label}</a>)}
+      </nav>
+    ))}
+  </div>
+</footer>

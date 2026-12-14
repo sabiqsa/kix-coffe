@@ -9,20 +9,26 @@ interface Props {
   links: { label: string; href: string; active?: boolean }[];
   bagHref?: string;
   accountHref?: string;
+  /** "card": white rounded box (design system sheet). "plain": the site header, on the page background. */
+  surface?: "card" | "plain";
   class?: string;
 }
-const { links, bagHref = "#", accountHref = "#", class: className } = Astro.props;
+const { links, bagHref = "#", accountHref = "#", surface = "card", class: className } = Astro.props;
 ---
-<header class:list={["flex items-center justify-between gap-6 rounded-card bg-field px-6 py-4", className]}>
+<header class:list={["flex items-center justify-between gap-6", surface === "card" ? "rounded-card bg-field px-6 py-4" : "bg-background", className]}>
   <Wordmark />
-  <nav aria-label="Main" class="hidden items-center gap-5 md:flex">
+  <nav aria-label="Main" class:list={["hidden items-center md:flex", surface === "plain" ? "mr-auto gap-10 pl-16" : "gap-5"]}>
     {links.map((l) => (
       <a href={l.href} class="nav-link" aria-current={l.active ? "page" : undefined}>{l.label}</a>
     ))}
   </nav>
   <div class="flex items-center gap-4">
-    <a href={bagHref} aria-label="Bag" class="text-ink"><Icon icon={ShoppingBag} /></a>
-    <a href={accountHref} aria-label="Account" class="text-ink"><Icon icon={User} /></a>
+    {Astro.slots.has("actions") ? <slot name="actions" /> : (
+      <>
+        <a href={bagHref} aria-label="Bag" class="text-ink"><Icon icon={ShoppingBag} /></a>
+        <a href={accountHref} aria-label="Account" class="text-ink"><Icon icon={User} /></a>
+      </>
+    )}
     <button type="button" aria-label="Menu" class="text-ink md:hidden"><Icon icon={Menu} /></button>
   </div>
 </header>
