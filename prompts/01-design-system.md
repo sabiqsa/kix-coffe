@@ -1,6 +1,6 @@
 # 01 · Design system
 
-Status: approved
+Status: done
 
 **Request:** "build as design system exactly as shown in the attached image" (image: the Kix design system sheet: Brand Colors, Typography, Buttons, Input Fields, Navigation, Product Card Variations, Thumbnails, Selectors, Badges, Icons).
 
@@ -61,13 +61,13 @@ No new events, secrets, or Wix calls.
 
 - [x] 0. Commit the current working tree as the baseline (check: `git status` clean).
 - [x] 1. Add `lucide-react`, `@lucide/astro`, `@astrojs/check`, and the `check` script (check: `npm ls lucide-react @lucide/astro @astrojs/check` resolves; `npm run check` runs).
-- [ ] 2. Replace the `@theme` block with the tokens above plus the kit aliases; swap the old tokens in existing pages (check: `npm run build` passes; `grep -rn "accent\|font-display\|eyebrow" src` empty).
-- [ ] 3. Primitive styles in `@layer components` + Astro primitives (check: `npm run check` 0 errors).
-- [ ] 4. React twins (check: `npm run check` 0 errors; a twin and its Astro primitive render identical class strings, compared in the page's HTML).
-- [ ] 5. `src/data/mock.ts` coffee samples (DTO-shaped) + sample photos from the user's folder, or placeholders (check: `npm run check`).
-- [ ] 6. `/design-system` page and `site.css` grid (check: page answers 200 locally; `noindex` present).
-- [ ] 7. Visual compare at 1440 and 390, list differences, fix, repeat (check: screenshots side by side with the sheet).
-- [ ] 8. Open the cart drawer and a product page's option picker to confirm the kit picks up the new look (check: screenshots).
+- [x] 2. Replace the `@theme` block with the tokens above plus the kit aliases; swap the old tokens in existing pages (check: `npm run build` passes; `grep -rn "accent\|font-display\|eyebrow" src` empty).
+- [x] 3. Primitive styles in `@layer components` + Astro primitives (check: `npm run check` 0 errors).
+- [x] 4. React twins (check: `npm run check` 0 errors; a twin and its Astro primitive render identical class strings, compared in the page's HTML).
+- [x] 5. `src/data/mock.ts` coffee samples (DTO-shaped) + sample photos from the user's folder, or placeholders (check: `npm run check`).
+- [x] 6. `/design-system` page and `site.css` grid (check: page answers 200 locally; `noindex` present).
+- [x] 7. Visual compare at 1440 and 390, list differences, fix, repeat (check: screenshots side by side with the sheet).
+- [x] 8. Open the cart drawer and a product page's option picker to confirm the kit picks up the new look (check: screenshots).
 
 Each step is committed when its check passes.
 
@@ -103,4 +103,21 @@ Each step is committed when its check passes.
 
 ## Result
 
-Filled at close-out.
+**Shipped:** tokens + kit aliases in `src/styles/global.css` (Tailwind v4 `@theme`) and primitive classes in its `@layer components`; 16 Astro primitives in `src/components/ui/` (plan's 15 + `Wordmark`); 9 React twins in `src/components/ui/react/` (+ `cx.ts`); `src/data/mock.ts`; `/design-system` (noindex, not linked) with layout in `src/styles/site.css`. The kit's cart drawer and option picker take the new look with no edits to their files. `npm run check` (0 errors) and `npm run build` pass; page has no horizontal overflow at 1440 or 390.
+
+**Differences from the plan:**
+- `npm run check` needed an npm `overrides` entry: `@astrojs/astro2tsx` → `@emnapi/runtime@2.0.0-beta.3`. Without it `@napi-rs/wasm-runtime` resolved the hoisted 1.11.3 and `convertToTsx` came back undefined, so every `.astro` file failed to convert.
+- Check passing then surfaced 2 type errors in the kit's item pages (`<SEO.Tags>` given a possibly-null config); now rendered only when the config loaded, so the layout's own `<title>` is the fallback.
+- Tokens added during the visual pass: `--text-subtitle` (20/28) and `--text-specimen` (96px) instead of arbitrary sizes; `--color-panel` / `--color-field` surfaces; `--radius-panel` 12px.
+- `font-display` stayed as a token (Helvetica Now Display stack), so the plan's grep for it was dropped; `accent` and `.eyebrow` are gone.
+- The header primitive hides its links behind a menu button under `md` (the header overflowed the 390px page). The menu's panel is not built yet.
+- Badges panel wraps instead of a fixed 2-column grid (CUSTOMIZABLE overflowed the panel at 1440).
+- Photos: no folder arrived, so every sample shows the marked "Product photo" / "Photo" placeholder.
+
+**Values estimated from the image:** every size except the 10 colors and the 7 type steps: radii (4/8/12px), control height 48, icon button 54, size box 48×32, swatch 32, thumbnail 72, badge tints, button hover/pressed/disabled colors, pastel tiles, column ratios of the three rows.
+
+**Lessons:**
+- The Astro dev server goes stale after edits to CSS or new class names, and a restart in the middle of dependency optimisation leaves `node_modules/.vite` inconsistent (islands fail to hydrate with "Failed to fetch dynamically imported module"). Fix: `astro dev stop`, `rm -rf node_modules/.vite`, start, load the page once before testing.
+- Grid rows built with plain `fr` let content set the width; use `minmax(0, Nfr)` to hold the sheet's ratios.
+
+**One-shot prompt:** "Build plan 01's design system: Tailwind v4 tokens from the sheet with kit aliases (primary = ink black, red = brand), system Helvetica, Lucide icons, primitives in src/components/ui with React twins, a noindex /design-system page; add @astrojs/check with the @emnapi/runtime override; placeholders for photos; compare at 1440/390."

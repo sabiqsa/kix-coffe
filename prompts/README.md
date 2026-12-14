@@ -2,4 +2,4 @@
 
 | # | Plan | Status |
 |---|---|---|
-| 01 | [Design system](01-design-system.md) | approved |
+| 01 | [Design system](01-design-system.md) | done |
