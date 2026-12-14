@@ -26,3 +26,11 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# kit run artifacts
+.wrangler/
+npm-install.log
+seed.log
+seed-result.json
+.install-exit
+.seed-exit

@@ -1,0 +1,24 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import ShopView from "../components/storefront/ShopView";
+import { fetchProducts, fetchCategories } from "../wix/storefront/catalog";
+import { readFailureResponse } from "../wix/storefront/errors";
+import type { Category, ProductSummary } from "../wix/storefront/types";
+
+let products: ProductSummary[];
+let categories: Category[];
+try {
+  [products, categories] = await Promise.all([fetchProducts({ limit: 24 }), fetchCategories()]);
+} catch (e) {
+  return readFailureResponse(e, "The shop");
+}
+---
+<SiteLayout>
+  <section class="px-5 pb-6 pt-10 md:px-10">
+    <p class="eyebrow">Kix sneaker store</p>
+    <h1 class="mt-2 font-display text-5xl uppercase leading-none md:text-7xl">Shop all sneakers</h1>
+  </section>
+  <div class="px-5 md:px-10">
+    <ShopView client:load initialProducts={products} initialCategories={categories} />
+  </div>
+</SiteLayout>

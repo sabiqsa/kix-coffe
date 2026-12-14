@@ -1,0 +1,84 @@
+---
+// The site chrome for every storefront page — THIS file (header/footer/nav) plus the @theme
+// token block in src/styles/global.css are what you brand. Keep:
+//   - the <slot name="seo-tags" /> in <head> (the product page's owner-editable SEO lands there,
+//     including the <title> — which is why ours is printed only when the slot is empty)
+//   - the global.css import (Tailwind + the design tokens every shipped component reads)
+//   - one <CartButton> in the header and one <CartDrawer> per page (both client:only —
+//     they read browser cart state and must not server-render)
+//   - category links in the nav (or your own menu/footer) — every category page reachable by
+//     a real link (`/category/<slug>`), from the live tree, so a category the owner adds later
+//     shows up with no code change
+import CartButton from "../components/storefront/CartButton";
+import CartDrawer from "../components/storefront/CartDrawer";
+import { fetchCategories } from "../wix/storefront/catalog";
+import type { Category } from "../wix/storefront/types";
+import "../styles/global.css";
+
+// A page at a fixed address (home, a list) passes no title/description: Wix adds the ones the
+// owner sets in the dashboard (guides/seo.md). A page of one item passes the item's.
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+
+// Non-fatal: the chrome renders without the links if the read fails. Six in the header keeps a
+// large tree from crowding it — put the rest in a menu or the footer, but keep them linked.
+let navCategories: Category[] = [];
+try {
+  navCategories = (await fetchCategories()).slice(0, 6);
+} catch {
+  /* the shop link still reaches everything */
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {/* The product page's <SEO.Tags> renders the <title>; print ours only when no page filled the slot — two titles otherwise. */}
+    {title && !Astro.slots.has("seo-tags") && <title>{title}</title>}
+    {description && <meta name="description" content={description} />}
+    <slot name="seo-tags" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-3 focus:py-2">Skip to content</a>
+    <header class="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
+      <div class="flex h-16 items-center justify-between gap-6 px-5 md:px-10">
+        <a href="/" class="font-display text-3xl uppercase leading-none tracking-wide text-foreground no-underline" aria-label="Kix home">Kix</a>
+        <nav aria-label="Main" class="flex items-center gap-6 text-sm font-semibold uppercase tracking-wider">
+          <a href="/shop" class="text-foreground no-underline underline-offset-4 hover:underline">Shop all</a>
+          {navCategories.map((c) => (
+            <a href={`/category/${c.slug}`} class="hidden text-foreground no-underline underline-offset-4 hover:underline md:inline">{c.name}</a>
+          ))}
+          <CartButton client:only="react" />
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <footer class="mt-24 bg-primary text-primary-foreground">
+      <div class="grid gap-10 px-5 py-14 md:grid-cols-[2fr_1fr_1fr] md:px-10">
+        <div>
+          <p class="font-display text-6xl uppercase leading-none md:text-8xl">Kix</p>
+          <p class="mt-4 max-w-sm text-primary-foreground/80">An online sneaker store. Runners and everyday classics, shipped to your door.</p>
+        </div>
+        <nav aria-label="Shop" class="flex flex-col gap-2">
+          <p class="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary-foreground/70">Shop</p>
+          <a href="/shop" class="text-primary-foreground no-underline hover:underline">All sneakers</a>
+          {navCategories.map((c) => (
+            <a href={`/category/${c.slug}`} class="text-primary-foreground no-underline hover:underline">{c.name}</a>
+          ))}
+        </nav>
+        <div>
+          <p class="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary-foreground/70">Kix</p>
+          <p class="text-primary-foreground/80">© {new Date().getFullYear()} Kix</p>
+        </div>
+      </div>
+    </footer>
+    <CartDrawer client:only="react" />
+  </body>
+</html>
