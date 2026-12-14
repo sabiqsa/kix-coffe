@@ -67,12 +67,17 @@
   --text-h2--line-height: 2.5rem;
   --text-h3: 1.5rem;
   --text-h3--line-height: 2rem;
+  --text-subtitle: 1.25rem;
+  --text-subtitle--line-height: 1.75rem;
   --text-body: 1rem;
   --text-body--line-height: 1.5rem;
   --text-small: 0.875rem;
   --text-small--line-height: 1.25rem;
   --text-caption: 0.75rem;
   --text-caption--line-height: 1rem;
+  /* Type specimen on the design system page (est.) */
+  --text-specimen: 6rem;
+  --text-specimen--line-height: 1;
 
   /* Radii (est.): controls (buttons, fields, size boxes, badges), cards/panels, pills */
   --radius-control: 4px;

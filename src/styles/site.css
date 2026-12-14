@@ -1,0 +1,55 @@
+/* Page layout only: sizes and grids (AGENTS.md). Colors, fonts, radii and motion live in global.css. */
+
+/* Design system page: the sheet's three rows of panels at 1440 (column ratios measured from the sheet, est.) */
+.ds {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+.ds-row {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1024px) {
+  .ds-row--1 { grid-template-columns: 1.45fr 1.15fr 1.15fr 1fr; }
+  .ds-row--2 { grid-template-columns: 0.7fr 1fr; }
+  .ds-row--3 { grid-template-columns: 1.9fr 1.1fr 1fr 0.9fr; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .ds-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-row--2 > * { grid-column: 1 / -1; }
+}
+.ds-colors {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem 0.5rem;
+}
+.ds-color-dot {
+  width: 3.75rem;
+  height: 3.75rem;
+}
+.ds-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+}
+@media (min-width: 768px) {
+  .ds-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.ds-states {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.ds-icons {
+  display: grid;
+  grid-template-columns: repeat(5, 1.5rem);
+  justify-content: space-between;
+  gap: 1.25rem 0;
+}
+.ds-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

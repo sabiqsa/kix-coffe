@@ -1,0 +1,208 @@
+---
+// The Kix design system sheet, built from the primitives in src/components/ui/ (plan 01).
+// Not linked from the nav, noindex, and it reads no Wix data: only src/data/mock.ts samples.
+import "../styles/global.css";
+import "../styles/site.css";
+import {
+  ShoppingBag, Search, User, Heart, Menu, LayoutGrid, ChevronLeft, ChevronRight, ChevronUp, ChevronDown,
+  Plus, Minus, X, ExternalLink, Lock, Truck, ShieldCheck, RefreshCw, Gift, Star, Share, Bookmark,
+} from "@lucide/astro";
+import Button from "../components/ui/Button.astro";
+import IconButton from "../components/ui/IconButton.astro";
+import Input from "../components/ui/Input.astro";
+import Select from "../components/ui/Select.astro";
+import QuantityStepper from "../components/ui/QuantityStepper.astro";
+import Header from "../components/ui/Header.astro";
+import Breadcrumb from "../components/ui/Breadcrumb.astro";
+import Chip from "../components/ui/Chip.astro";
+import ProductCard from "../components/ui/ProductCard.astro";
+import Thumbnail from "../components/ui/Thumbnail.astro";
+import Swatch from "../components/ui/Swatch.astro";
+import SizeBox from "../components/ui/SizeBox.astro";
+import Badge from "../components/ui/Badge.astro";
+import Icon from "../components/ui/Icon.astro";
+import { sampleProducts, sampleNavLinks, sampleCategories, sampleSizes, sampleGrinds, sampleBagColors, sampleViews } from "../data/mock";
+
+const colors = [
+  { name: "Primary", hex: "#E10600", cls: "bg-brand" },
+  { name: "Black", hex: "#111111", cls: "bg-ink" },
+  { name: "Background", hex: "#F7F1E9", cls: "bg-background border border-border" },
+  { name: "Surface", hex: "#EDE3DB", cls: "bg-surface" },
+  { name: "Text Secondary", hex: "#6B7280", cls: "bg-text-secondary" },
+  { name: "Success", hex: "#2F6B3A", cls: "bg-success" },
+  { name: "Warning", hex: "#F6A21A", cls: "bg-warning" },
+  { name: "Info", hex: "#2563EB", cls: "bg-info" },
+  { name: "Sale", hex: "#FF6B6B", cls: "bg-sale" },
+  { name: "Border", hex: "#E5E7EB", cls: "bg-border" },
+];
+const scale = [
+  ["Display", "56/64"], ["H1", "40/48"], ["H2", "32/40"], ["H3", "24/32"], ["Body", "16/24"], ["Small", "14/20"], ["Caption", "12/16"],
+];
+const icons = [Search, User, ShoppingBag, Heart, Menu, LayoutGrid, ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Plus, Minus, X, ExternalLink, Lock, Truck, ShieldCheck, RefreshCw, Gift, Star];
+const tiles = ["cream", "mint", "peach", "pink"] as const;
+// Sample ratings, labelled "Sample" on the page: no reviews source exists yet (AGENTS.md).
+const sampleRatings = [4.5, 4.5, 3.5, 4.5];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Design system | Kix</title>
+    <meta name="description" content="Kix design system: colors, type, buttons, fields, navigation, cards, selectors, badges and icons." />
+  </head>
+  <body>
+    <main class="ds">
+      <h1 class="sr-only">Kix design system</h1>
+
+      <div class="ds-row ds-row--1">
+        <section class="panel" aria-labelledby="p-colors">
+          <h2 id="p-colors" class="panel__title">Brand Colors</h2>
+          <p class="panel__subtitle">Core palette and semantic colors used across the app.</p>
+          <ul class="ds-colors mt-8">
+            {colors.map((c) => (
+              <li class="flex flex-col items-center text-center">
+                <span class:list={["ds-color-dot rounded-full", c.cls]}></span>
+                <span class="mt-3 text-small">{c.name}</span>
+                <span class="text-small text-text-secondary">{c.hex}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="panel" aria-labelledby="p-type">
+          <h2 id="p-type" class="panel__title">Typography</h2>
+          <p class="panel__subtitle">Clean, bold and minimal type scale.</p>
+          <div class="mt-8 grid grid-cols-[1.4fr_1fr] gap-4">
+            <div>
+              <p class="font-display text-specimen font-bold" aria-hidden="true">Aa</p>
+              <p class="font-display text-h3 font-bold">Helvetica Now</p>
+            </div>
+            <dl class="grid grid-cols-[auto_auto] content-start gap-x-6 gap-y-2 text-small">
+              {scale.map(([name, size]) => (<><dt>{name}</dt><dd class="text-text-secondary">{size}</dd></>))}
+            </dl>
+          </div>
+          <div class="mt-6">
+            <p class="font-display text-h3 font-bold">New Release</p>
+            <p class="font-display text-subtitle font-medium">Kix House Blend</p>
+            <p class="mt-2 text-body text-text-secondary">Bold taste. Roasted for today.</p>
+            <p class="mt-3 text-small text-text-secondary">A modern blend with origin details and premium beans.</p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="p-buttons">
+          <h2 id="p-buttons" class="panel__title">Buttons</h2>
+          <p class="panel__subtitle">Primary, secondary and icon buttons.</p>
+          <div class="mt-6 flex flex-col gap-3">
+            <Button icon={ShoppingBag} chevron class="w-full">Add to Cart</Button>
+            <Button variant="secondary" chevron class="w-full">Shop Now</Button>
+            <div class="flex justify-between gap-2">
+              <IconButton icon={Heart} label="Save to wishlist" />
+              <IconButton icon={Share} label="Share" />
+              <IconButton icon={Bookmark} label="Bookmark" />
+              <IconButton icon={ShoppingBag} label="Add to bag" variant="filled" />
+            </div>
+            <div class="ds-states">
+              <Button size="sm">Default</Button>
+              <Button size="sm" state="hover">Hover</Button>
+              <Button size="sm" state="pressed">Pressed</Button>
+              <Button size="sm" disabled>Disabled</Button>
+            </div>
+            <Button variant="secondary" icon={Bookmark} chevron class="w-full">Save Design</Button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="p-inputs">
+          <h2 id="p-inputs" class="panel__title">Input Fields</h2>
+          <p class="panel__subtitle">Form elements and dropdowns.</p>
+          <div class="mt-6 flex flex-col gap-4">
+            <Input label="Search products" type="search" placeholder="Search products..." icon={Search} />
+            <div class="flex gap-4">
+              <Select label="Size" placeholder="Size" options={sampleSizes.map((s) => ({ value: s, label: s }))} class="flex-1" />
+              <QuantityStepper value={1} />
+            </div>
+            <Input label="Email address" type="email" placeholder="Email address" autocomplete="email" />
+            <Input label="Password" type="password" placeholder="Password" autocomplete="current-password" />
+          </div>
+        </section>
+      </div>
+
+      <div class="ds-row ds-row--2">
+        <section class="panel" aria-labelledby="p-nav">
+          <h2 id="p-nav" class="panel__title">Navigation</h2>
+          <p class="panel__subtitle">Header, category navigation and footer style.</p>
+          <div class="mt-6 flex flex-col gap-3">
+            <Header links={sampleNavLinks} />
+            <div class="rounded-card bg-field px-4 py-3">
+              <Breadcrumb items={[{ label: "Home", href: "#" }, { label: "Coffee", href: "#" }, { label: "Kix House Blend", href: "#" }, { label: "Customize" }]} />
+            </div>
+            <div class="mt-4 flex flex-wrap gap-3">
+              {sampleCategories.map((c, i) => <Chip active={i === 0}>{c}</Chip>)}
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="p-cards">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h2 id="p-cards" class="panel__title">Product Card Variations</h2>
+              <p class="panel__subtitle">Different styles used across the app for variety.</p>
+            </div>
+            <Badge variant="neutral" size="sm">Sample ratings</Badge>
+          </div>
+          <div class="ds-cards mt-6">
+            {sampleProducts.map((p, i) => <ProductCard product={p} tile={tiles[i % 4]} rating={sampleRatings[i]} />)}
+          </div>
+        </section>
+      </div>
+
+      <div class="ds-row ds-row--3">
+        <section class="panel" aria-labelledby="p-thumbs">
+          <h2 id="p-thumbs" class="panel__title">Thumbnails</h2>
+          <p class="panel__subtitle">Product image thumbnails and view selector.</p>
+          <div class="ds-thumbs mt-6">
+            {sampleViews.map((v, i) => <Thumbnail label={v} selected={i === 0} />)}
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="p-selectors">
+          <h2 id="p-selectors" class="panel__title">Selectors</h2>
+          <p class="panel__subtitle">Color, size and variant selection.</p>
+          <div class="mt-6 flex flex-wrap gap-4">
+            {sampleBagColors.map((c, i) => <Swatch color={c.hex} name={c.name} selected={i === 2} />)}
+          </div>
+          <p class="mt-6 text-body font-medium">Size</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {sampleSizes.map((s, i) => <SizeBox selected={i === 1}>{s}</SizeBox>)}
+          </div>
+          <p class="mt-4 text-body font-medium">Grind</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {sampleGrinds.map((g, i) => <SizeBox selected={i === 0}>{g}</SizeBox>)}
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="p-badges">
+          <h2 id="p-badges" class="panel__title">Badges</h2>
+          <p class="panel__subtitle">Product, sale and status badges.</p>
+          <div class="mt-6 grid grid-cols-2 justify-items-start gap-3">
+            <Badge variant="brand">New Release</Badge>
+            <Badge variant="sale">16% Off</Badge>
+            <Badge variant="info">Bestseller</Badge>
+            <Badge variant="neutral">Limited</Badge>
+            <Badge variant="success">In Stock</Badge>
+            <Badge variant="warning">Customizable</Badge>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="p-icons">
+          <h2 id="p-icons" class="panel__title">Icons</h2>
+          <p class="panel__subtitle">Minimal line icons (24px)</p>
+          <div class="ds-icons mt-6">
+            {icons.map((ic) => <Icon icon={ic} />)}
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
